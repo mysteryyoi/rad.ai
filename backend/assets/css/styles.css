@@ -1,0 +1,103 @@
+/* Main layout with intelligent containment */
+#app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    gap: 20px; /* Better than margin for spacing */
+}
+
+.left-panel {
+    flex: 1;
+    min-width: 300px; /* More flexible minimum */
+    max-width: 500px;
+}
+
+/* Diagnostic results card - balanced constraints */
+.diagnostic-results {
+    flex: 2; /* Takes more space than left panel */
+    min-height: 500px;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Image comparison container - fluid but controlled */
+#image-comparison-container {
+    display: flex;
+    gap: 1rem;
+    min-height: 300px;
+    max-height: 50vh; /* Viewport relative limit */
+}
+
+.image-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 250px; /* More reasonable minimum */
+}
+
+/* Image display areas - responsive with safeguards */
+#original-image-display,
+#heatmap-display {
+    flex: 1;
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f3f4f6;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Content areas - scroll when needed */
+.content-section {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 100px;
+}
+
+/* Version footer - stays put */
+.version-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .left-panel,
+    .diagnostic-results {
+        max-width: 100%;
+        min-width: 100%;
+    }
+
+    #image-comparison-container {
+        flex-direction: column;
+        max-height: none;
+    }
+
+    .image-panel {
+        min-height: 300px; /* Taller on mobile for better visibility */
+    }
+}
